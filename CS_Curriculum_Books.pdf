@@ -1,0 +1,130 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 3 /Kids [7 0 R 9 0 R 11 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique >>
+endobj
+6 0 obj
+<< /Length 3011 >>
+stream
+BT /F2 22 Tf 1 0 0 1 60 734 Tm (Computer Science Curriculum) Tj ET
+BT /F1 12 Tf 1 0 0 1 60 690 Tm (The Canonical Books Taught Across CS Faculties) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 660 Tm (Foundations / Intro to Programming) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 638 Tm (- Structure and Interpretation of Computer Programs \(SICP\) - Abelson & Sussman) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 623 Tm (- The C Programming Language - Kernighan & Ritchie \("K&R"\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 608 Tm (- Think Python - Allen Downey) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 593 Tm (- Code: The Hidden Language of Computer Hardware and Software - Charles Petzold) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 566 Tm (Data Structures & Algorithms) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 544 Tm (- Introduction to Algorithms \(CLRS\) - Cormen, Leiserson, Rivest, Stein) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 529 Tm (- Algorithms - Sedgewick & Wayne) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 514 Tm (- The Algorithm Design Manual - Steven Skiena) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 499 Tm (- Algorithm Design - Kleinberg & Tardos) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 484 Tm (- Data Structures and Algorithms in Java/C++/Python/JavaScript - various) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 457 Tm (Discrete Math & Theory) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 435 Tm (- Discrete Mathematics and Its Applications - Kenneth Rosen) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 420 Tm (- Concrete Mathematics - Graham, Knuth, Patashnik) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 405 Tm (- Introduction to the Theory of Computation - Michael Sipser) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 390 Tm (- Introduction to Automata Theory, Languages, and Computation - Hopcroft, Motwani,) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 86 375 Tm (Ullman) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 360 Tm (- Computational Complexity - Christos Papadimitriou) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 333 Tm (Computer Architecture / Systems) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 311 Tm (- Computer Organization and Design - Patterson & Hennessy) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 296 Tm (- Computer Architecture: A Quantitative Approach - Hennessy & Patterson) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 281 Tm (- Computer Systems: A Programmer's Perspective \(CS:APP\) - Bryant & O'Hallaron) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 266 Tm (- Digital Design and Computer Architecture - Harris & Harris) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 239 Tm (Operating Systems) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 217 Tm (- Operating System Concepts - Silberschatz, Galvin, Gagne \("the dinosaur book"\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 202 Tm (- Operating Systems: Three Easy Pieces \(OSTEP\) - Arpaci-Dusseau \(free online\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 187 Tm (- Modern Operating Systems - Andrew Tanenbaum) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 160 Tm (Networking) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 138 Tm (- Computer Networking: A Top-Down Approach - Kurose & Ross) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 123 Tm (- Computer Networks - Andrew Tanenbaum) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 108 Tm (- TCP/IP Illustrated - W. Richard Stevens) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3153 >>
+stream
+BT /F2 14 Tf 1 0 0 1 60 740 Tm (Databases) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 718 Tm (- Database System Concepts - Silberschatz, Korth, Sudarshan) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 703 Tm (- Fundamentals of Database Systems - Elmasri & Navathe) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 688 Tm (- Designing Data-Intensive Applications - Martin Kleppmann) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 661 Tm (Compilers / Programming Languages) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 639 Tm (- Compilers: Principles, Techniques, and Tools - Aho, Lam, Sethi, Ullman \("Dragon) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 86 624 Tm (Book"\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 609 Tm (- Engineering a Compiler - Cooper & Torczon) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 594 Tm (- Programming Language Pragmatics - Michael Scott) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 579 Tm (- Types and Programming Languages \(TAPL\) - Benjamin Pierce) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 552 Tm (Software Engineering / Design) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 530 Tm (- Clean Code - Robert C. Martin) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 515 Tm (- The Pragmatic Programmer - Hunt & Thomas) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 500 Tm (- Design Patterns: Elements of Reusable OO Software - Gang of Four \(GoF\)) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 485 Tm (- Refactoring - Martin Fowler) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 470 Tm (- Code Complete - Steve McConnell) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 443 Tm (Artificial Intelligence / Machine Learning) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 421 Tm (- Artificial Intelligence: A Modern Approach \(AIMA\) - Russell & Norvig) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 406 Tm (- Pattern Recognition and Machine Learning - Christopher Bishop) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 391 Tm (- Deep Learning - Goodfellow, Bengio, Courville) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 376 Tm (- The Elements of Statistical Learning - Hastie, Tibshirani, Friedman) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 361 Tm (- Machine Learning - Tom Mitchell) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 334 Tm (Computer Graphics) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 312 Tm (- Computer Graphics: Principles and Practice - Foley, van Dam, et al.) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 297 Tm (- Fundamentals of Computer Graphics - Peter Shirley) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 270 Tm (Cryptography / Security) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 248 Tm (- Introduction to Modern Cryptography - Katz & Lindell) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 233 Tm (- Cryptography and Network Security - William Stallings) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 218 Tm (- Security Engineering - Ross Anderson \(free online\)) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 191 Tm (Math Support Courses) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 169 Tm (- Linear Algebra and Its Applications - Gilbert Strang) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 154 Tm (- Calculus - James Stewart) Tj ET
+BT /F1 10.5 Tf 1 0 0 1 76 139 Tm (- A First Course in Probability - Sheldon Ross) Tj ET
+BT /F2 14 Tf 1 0 0 1 60 112 Tm (The Core Canon \(touched by almost every CS program\)) Tj ET
+BT /F3 11 Tf 1 0 0 1 60 90 Tm (CLRS \(algorithms\) - Sipser \(theory\) - CS:APP \(systems\) -) Tj ET
+BT /F3 11 Tf 1 0 0 1 60 75 Tm (Patterson & Hennessy \(architecture\) - Silberschatz \(OS\) -) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 177 >>
+stream
+BT /F3 11 Tf 1 0 0 1 60 740 Tm (Kurose & Ross \(networks\) - SICP / K&R \(foundations\) -) Tj ET
+BT /F3 11 Tf 1 0 0 1 60 725 Tm (AIMA \(AI\) - Dragon Book \(compilers\).) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000198 00000 n 
+0000000273 00000 n 
+0000000351 00000 n 
+0000003413 00000 n 
+0000003559 00000 n 
+0000006763 00000 n 
+0000006909 00000 n 
+0000007137 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+7285
+%%EOF
