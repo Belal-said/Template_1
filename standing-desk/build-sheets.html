@@ -1,0 +1,609 @@
+<title>Standing Desk — Build Sheet Set</title>
+<style>
+  :root{
+    --paper:#EDEAE2;
+    --paper-panel:#F6F4EE;
+    --ink:#1B1B18;
+    --steel:#4A5058;
+    --line:#9A9488;
+    --line-soft:#C9C3B6;
+    --amber:#C8791E;
+    --amber-soft:#E9C79A;
+    --cyan:#2B7A85;
+    --cyan-soft:#BFE0E3;
+    --mono: "IBM Plex Mono","SFMono-Regular",Consolas,Menlo,monospace;
+    --sans: "Archivo","Helvetica Neue",Arial,sans-serif;
+    --cond: "Archivo Expanded","Arial Narrow",sans-serif;
+  }
+  :root[data-theme="dark"]{
+    --paper:#1C1D1B;
+    --paper-panel:#242522;
+    --ink:#EDEAE2;
+    --steel:#B7BEC6;
+    --line:#5B564B;
+    --line-soft:#3A382F;
+    --amber:#E8A23D;
+    --amber-soft:#4A3A1E;
+    --cyan:#6FC7D1;
+    --cyan-soft:#1E3B3E;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --paper:#1C1D1B;
+      --paper-panel:#242522;
+      --ink:#EDEAE2;
+      --steel:#B7BEC6;
+      --line:#5B564B;
+      --line-soft:#3A382F;
+      --amber:#E8A23D;
+      --amber-soft:#4A3A1E;
+      --cyan:#6FC7D1;
+      --cyan-soft:#1E3B3E;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    margin:0;
+    padding:0 0 6rem;
+  }
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:2.5rem 1.5rem 0;
+  }
+
+  /* ---- Cover / title block ---- */
+  .cover{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:2rem;
+    padding-bottom:1.5rem;
+    border-bottom:2px solid var(--ink);
+    margin-bottom:2rem;
+    flex-wrap:wrap;
+  }
+  .cover h1{
+    font-family:var(--cond);
+    font-stretch:expanded;
+    font-weight:800;
+    font-size:clamp(1.8rem,4vw,2.6rem);
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    margin:0 0 0.35rem;
+    text-wrap:balance;
+  }
+  .cover .sub{
+    font-family:var(--mono);
+    font-size:0.85rem;
+    color:var(--steel);
+    letter-spacing:0.02em;
+  }
+  .cover .meta{
+    font-family:var(--mono);
+    font-size:0.78rem;
+    color:var(--steel);
+    text-align:right;
+    line-height:1.7;
+  }
+  .cover .meta b{color:var(--ink);}
+
+  /* ---- Sheet index nav ---- */
+  nav.index{
+    display:flex;
+    gap:0.4rem;
+    flex-wrap:wrap;
+    margin-bottom:2.5rem;
+  }
+  nav.index a{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    color:var(--steel);
+    text-decoration:none;
+    border:1px solid var(--line-soft);
+    padding:0.4rem 0.7rem;
+    border-radius:2px;
+  }
+  nav.index a:hover, nav.index a:focus-visible{
+    border-color:var(--amber);
+    color:var(--ink);
+    outline:none;
+  }
+
+  /* ---- Sheet ---- */
+  .sheet{
+    background:var(--paper-panel);
+    border:1px solid var(--line-soft);
+    border-radius:4px;
+    margin-bottom:2rem;
+    overflow:hidden;
+    scroll-margin-top:1rem;
+  }
+  .sheet-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:1.1rem 1.4rem 0.9rem;
+    border-bottom:1px solid var(--line-soft);
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .sheet-head .num{
+    font-family:var(--mono);
+    font-size:0.75rem;
+    color:var(--amber);
+    letter-spacing:0.05em;
+  }
+  .sheet-head h2{
+    font-family:var(--cond);
+    font-stretch:expanded;
+    font-weight:700;
+    font-size:1.3rem;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    margin:0.15rem 0 0;
+    text-wrap:balance;
+  }
+  .sheet-body{
+    padding:1.4rem;
+    display:grid;
+    grid-template-columns:1.15fr 1fr;
+    gap:1.6rem;
+  }
+  @media (max-width:760px){
+    .sheet-body{grid-template-columns:1fr;}
+  }
+  .diagram{
+    background:var(--paper);
+    border:1px solid var(--line-soft);
+    border-radius:3px;
+    padding:0.75rem;
+    overflow-x:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .diagram svg{max-width:100%;height:auto;display:block;}
+
+  .specs table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:0.85rem;
+  }
+  .specs caption{
+    text-align:left;
+    font-family:var(--mono);
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--steel);
+    margin-bottom:0.5rem;
+  }
+  .specs th, .specs td{
+    text-align:left;
+    padding:0.4rem 0.5rem;
+    border-bottom:1px solid var(--line-soft);
+    font-variant-numeric:tabular-nums;
+  }
+  .specs th{
+    font-family:var(--mono);
+    font-weight:500;
+    color:var(--steel);
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.03em;
+  }
+  .specs td.num, .specs th.num{text-align:right;}
+  .note{
+    font-size:0.82rem;
+    line-height:1.55;
+    color:var(--steel);
+    margin:0.9rem 0 0;
+  }
+  .note b{color:var(--ink); font-weight:600;}
+  .callout{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    padding:0.15rem 0.4rem;
+    border-radius:2px;
+    background:var(--amber-soft);
+    color:var(--ink);
+  }
+  .callout.cy{background:var(--cyan-soft);}
+
+  code, .code-block{
+    font-family:var(--mono);
+  }
+  .code-block{
+    background:var(--paper);
+    border:1px solid var(--line-soft);
+    border-radius:3px;
+    padding:1rem;
+    font-size:0.78rem;
+    line-height:1.6;
+    overflow-x:auto;
+    white-space:pre;
+    grid-column:1 / -1;
+  }
+
+  .legend{
+    display:flex;
+    gap:1.2rem;
+    flex-wrap:wrap;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--steel);
+    padding:0 1.4rem 1.1rem;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:0.35rem;}
+  .swatch{width:10px;height:10px;border-radius:2px;display:inline-block;}
+
+  footer{
+    max-width:1080px;
+    margin:0 auto;
+    padding:1.5rem;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    color:var(--steel);
+    border-top:1px dashed var(--line-soft);
+  }
+
+  /* dims */
+  .dim-line{stroke:var(--steel); stroke-width:1;}
+  .dim-text{fill:var(--steel); font-family:var(--mono); font-size:11px;}
+  .steel-fill{fill:none; stroke:var(--ink); stroke-width:2;}
+  .steel-fill-soft{fill:none; stroke:var(--steel); stroke-width:1.4;}
+  .pom{fill:var(--amber-soft); stroke:var(--amber); stroke-width:1.4;}
+  .actuator-body{fill:var(--cyan-soft); stroke:var(--cyan); stroke-width:1.4;}
+  .label-svg{fill:var(--ink); font-family:var(--sans); font-size:12px; font-weight:600;}
+  .sublabel-svg{fill:var(--steel); font-family:var(--mono); font-size:10px;}
+</style>
+
+<div class="wrap">
+  <div class="cover">
+    <div>
+      <h1>Motorized Standing Desk</h1>
+      <div class="sub">DIY build package — Cairo fabrication + Arduino control</div>
+    </div>
+    <div class="meta">
+      Budget cap: <b>8,000 EGP</b><br>
+      Actuators: <b>2× 1500N, 450mm stroke, 12V</b><br>
+      Rev A — 2026-07-07
+    </div>
+  </div>
+
+  <nav class="index">
+    <a href="#sheet1">01 · Column Elevation</a>
+    <a href="#sheet2">02 · Bushing Cross-Section</a>
+    <a href="#sheet3">03 · Frame Plan (Top View)</a>
+    <a href="#sheet4">04 · Wiring Diagram</a>
+    <a href="#sheet5">05 · Control Logic</a>
+  </nav>
+
+  <!-- SHEET 1 -->
+  <section class="sheet" id="sheet1">
+    <div class="sheet-head">
+      <div>
+        <div class="num">SHEET 01 / 05 — MECHANICAL</div>
+        <h2>Column Elevation — Sit vs. Stand</h2>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="diagram">
+        <svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sit position column -->
+          <g transform="translate(70,0)">
+            <text x="0" y="18" class="label-svg">SIT</text>
+            <!-- outer tube -->
+            <rect x="-20" y="230" width="40" height="160" class="steel-fill"/>
+            <!-- foot -->
+            <rect x="-45" y="390" width="90" height="10" class="steel-fill-soft"/>
+            <!-- inner tube protruding -->
+            <rect x="-14" y="200" width="28" height="30" class="steel-fill"/>
+            <!-- actuator body inside outer tube -->
+            <rect x="-6" y="250" width="12" height="130" class="actuator-body"/>
+            <!-- top bushing -->
+            <rect x="-20" y="196" width="40" height="10" class="pom"/>
+            <!-- crossbeam bracket -->
+            <rect x="-22" y="190" width="44" height="8" class="steel-fill-soft"/>
+            <!-- dim: overall height -->
+            <line x1="-60" y1="200" x2="-60" y2="390" class="dim-line"/>
+            <line x1="-65" y1="200" x2="-55" y2="200" class="dim-line"/>
+            <line x1="-65" y1="390" x2="-55" y2="390" class="dim-line"/>
+            <text x="-72" y="298" class="dim-text" transform="rotate(-90 -72 298)" text-anchor="middle">700 mm</text>
+            <text x="0" y="410" class="sublabel-svg" text-anchor="middle">e = 0</text>
+          </g>
+
+          <!-- Stand position column -->
+          <g transform="translate(320,0)">
+            <text x="0" y="18" class="label-svg">STAND</text>
+            <rect x="-20" y="230" width="40" height="160" class="steel-fill"/>
+            <rect x="-45" y="390" width="90" height="10" class="steel-fill-soft"/>
+            <!-- inner tube protruding much further -->
+            <rect x="-14" y="30" width="28" height="200" class="steel-fill"/>
+            <rect x="-6" y="80" width="12" height="300" class="actuator-body"/>
+            <rect x="-20" y="26" width="40" height="10" class="pom"/>
+            <rect x="-22" y="20" width="44" height="8" class="steel-fill-soft"/>
+            <line x1="-60" y1="20" x2="-60" y2="390" class="dim-line"/>
+            <line x1="-65" y1="20" x2="-55" y2="20" class="dim-line"/>
+            <line x1="-65" y1="390" x2="-55" y2="390" class="dim-line"/>
+            <text x="-72" y="205" class="dim-text" transform="rotate(-90 -72 205)" text-anchor="middle">1150 mm</text>
+            <text x="0" y="410" class="sublabel-svg" text-anchor="middle">e = 450 (full stroke)</text>
+          </g>
+        </svg>
+      </div>
+      <div class="specs">
+        <table>
+          <caption>Per-column bill of parts</caption>
+          <tr><th>Part</th><th class="num">Section</th><th class="num">Cut length</th></tr>
+          <tr><td>Outer tube (sleeve)</td><td class="num">60×60×3 mm SHS</td><td class="num">600 mm</td></tr>
+          <tr><td>Inner tube (ram)</td><td class="num">50×50×3 mm SHS</td><td class="num">700 mm</td></tr>
+          <tr><td>Top guide bushing</td><td class="num">POM ring</td><td class="num">25–30 mm tall</td></tr>
+          <tr><td>Bottom guide collar</td><td class="num">POM collar</td><td class="num">on ram, 30–50 mm from tip</td></tr>
+        </table>
+        <p class="note">
+          <span class="callout">travel = 450 mm</span> matches actuator stroke exactly —
+          sit height <b>700 mm</b>, stand height <b>1150 mm</b> at the column top.
+          Add ~25–35 mm for the tabletop bracket + reused desktop.
+          Full derivation and the 400 mm-stroke variant are in
+          <code>mechanical-specs.md</code>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 2 -->
+  <section class="sheet" id="sheet2">
+    <div class="sheet-head">
+      <div>
+        <div class="num">SHEET 02 / 05 — MECHANICAL</div>
+        <h2>Bushing Cross-Section (plan view, cut through overlap zone)</h2>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="diagram">
+        <svg viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- outer tube outline -->
+          <rect x="40" y="40" width="180" height="180" class="steel-fill"/>
+          <!-- POM bushing ring -->
+          <rect x="55" y="55" width="150" height="150" class="pom"/>
+          <!-- inner tube -->
+          <rect x="70" y="70" width="120" height="120" class="steel-fill"/>
+          <!-- gap callouts -->
+          <line x1="190" y1="70" x2="205" y2="70" class="dim-line"/>
+          <line x1="190" y1="55" x2="205" y2="55" class="dim-line"/>
+          <text x="225" y="66" class="dim-text">2 mm gap</text>
+          <line x1="220" y1="40" x2="235" y2="40" class="dim-line"/>
+          <line x1="220" y1="220" x2="235" y2="220" class="dim-line"/>
+          <line x1="230" y1="40" x2="230" y2="220" class="dim-line"/>
+          <text x="240" y="132" class="dim-text">60 mm OD</text>
+          <line x1="70" y1="235" x2="190" y2="235" class="dim-line"/>
+          <line x1="70" y1="228" x2="70" y2="242" class="dim-line"/>
+          <line x1="190" y1="228" x2="190" y2="242" class="dim-line"/>
+          <text x="130" y="250" class="dim-text" text-anchor="middle">50 mm OD (ram)</text>
+          <text x="30" y="30" class="sublabel-svg">outer tube ID 54 mm</text>
+        </svg>
+      </div>
+      <div class="specs">
+        <table>
+          <caption>Fit table</caption>
+          <tr><th>Feature</th><th class="num">Size</th></tr>
+          <tr><td>Outer tube ID (60×3 mm SHS)</td><td class="num">54 mm</td></tr>
+          <tr><td>Inner tube OD</td><td class="num">50 mm</td></tr>
+          <tr><td>Bushing bore (running fit)</td><td class="num">50.5 mm</td></tr>
+          <tr><td>Bushing outer register</td><td class="num">54 mm (slip fit)</td></tr>
+        </table>
+        <p class="note">
+          Two bushing stations, not one — see Sheet 01. The top ring guides the
+          ram where it exits the sleeve; the bottom collar (mounted on the ram,
+          not shown in this cut) rides the sleeve's inner wall further down.
+          Their separation is the overlap length — that's what actually resists
+          wobble, not the bushings' stiffness. <b>Never let the actuator itself
+          touch the tube walls</b> — it should only ever see axial load.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 3 -->
+  <section class="sheet" id="sheet3">
+    <div class="sheet-head">
+      <div>
+        <div class="num">SHEET 03 / 05 — MECHANICAL</div>
+        <h2>Frame Plan — Top View</h2>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="diagram">
+        <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg">
+          <!-- crossbeam -->
+          <rect x="60" y="120" width="360" height="14" class="steel-fill"/>
+          <!-- left column top (circle-ish square) -->
+          <rect x="40" y="105" width="44" height="44" class="steel-fill"/>
+          <rect x="396" y="105" width="44" height="44" class="steel-fill"/>
+          <!-- feet, front-to-back -->
+          <rect x="55" y="20" width="14" height="210" class="steel-fill-soft"/>
+          <rect x="411" y="20" width="14" height="210" class="steel-fill-soft"/>
+          <!-- H flare at foot ends -->
+          <rect x="20" y="14" width="84" height="10" class="steel-fill-soft"/>
+          <rect x="20" y="216" width="84" height="10" class="steel-fill-soft"/>
+          <rect x="376" y="14" width="84" height="10" class="steel-fill-soft"/>
+          <rect x="376" y="216" width="84" height="10" class="steel-fill-soft"/>
+
+          <text x="240" y="105" class="label-svg" text-anchor="middle">crossbeam — 40×20×2 mm, ~1140 mm</text>
+          <text x="62" y="245" class="sublabel-svg" text-anchor="middle">foot A</text>
+          <text x="418" y="245" class="sublabel-svg" text-anchor="middle">foot B</text>
+          <text x="62" y="97" class="sublabel-svg" text-anchor="middle">column A</text>
+          <text x="418" y="97" class="sublabel-svg" text-anchor="middle">column B</text>
+
+          <!-- overall width dim -->
+          <line x1="40" y1="250" x2="440" y2="250" class="dim-line"/>
+          <line x1="40" y1="243" x2="40" y2="257" class="dim-line"/>
+          <line x1="440" y1="243" x2="440" y2="257" class="dim-line"/>
+          <text x="240" y="262" class="dim-text" text-anchor="middle">1200 mm desk width (example)</text>
+
+          <!-- foot length dim -->
+          <line x1="15" y1="14" x2="15" y2="226" class="dim-line"/>
+          <text x="10" y="120" class="dim-text" transform="rotate(-90 10 120)" text-anchor="middle">500 mm foot</text>
+        </svg>
+      </div>
+      <div class="specs">
+        <table>
+          <caption>Frame assembly parts</caption>
+          <tr><th>Part</th><th class="num">Section</th><th class="num">Qty</th></tr>
+          <tr><td>Crossbeam</td><td class="num">40×20×2 mm</td><td class="num">1</td></tr>
+          <tr><td>Foot arm (front-back)</td><td class="num">40×40×3 mm</td><td class="num">2</td></tr>
+          <tr><td>Foot flare (H-bar)</td><td class="num">5 mm flat bar, 300 mm</td><td class="num">4</td></tr>
+          <tr><td>Leveling glide</td><td class="num">M10 insert</td><td class="num">4</td></tr>
+        </table>
+        <p class="note">
+          Crossbeam is <b>bolted</b> (M8 × 4 per side) to plates welded atop
+          each column, not welded direct — lets the whole frame come apart for
+          transport and the leg spacing be tuned to whatever tabletop you're
+          reusing. Feet flare into an "H" at both ends since a 2-column desk
+          has no lateral support from a third leg — the flare is what stops it
+          tipping sideways.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHEET 4 -->
+  <section class="sheet" id="sheet4">
+    <div class="sheet-head">
+      <div>
+        <div class="num">SHEET 04 / 05 — ELECTRICAL</div>
+        <h2>Wiring Diagram</h2>
+      </div>
+    </div>
+    <div class="sheet-body" style="grid-template-columns:1fr;">
+      <div class="diagram">
+        <svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg">
+          <!-- PSU -->
+          <rect x="20" y="170" width="100" height="60" rx="3" class="steel-fill-soft"/>
+          <text x="70" y="195" class="label-svg" text-anchor="middle">12V 10A</text>
+          <text x="70" y="210" class="label-svg" text-anchor="middle">PSU</text>
+
+          <!-- buck converter -->
+          <rect x="20" y="60" width="100" height="40" rx="3" class="pom"/>
+          <text x="70" y="84" class="label-svg" text-anchor="middle" font-size="11">12V→5V buck</text>
+
+          <!-- Arduino Nano -->
+          <rect x="170" y="150" width="120" height="100" rx="3" class="actuator-body"/>
+          <text x="230" y="195" class="label-svg" text-anchor="middle">Arduino</text>
+          <text x="230" y="210" class="label-svg" text-anchor="middle">Nano</text>
+          <text x="230" y="225" class="sublabel-svg" text-anchor="middle">D2/D3 buttons</text>
+
+          <!-- Buttons -->
+          <circle cx="230" cy="60" r="16" class="steel-fill-soft"/>
+          <text x="230" y="64" class="sublabel-svg" text-anchor="middle">UP</text>
+          <circle cx="290" cy="60" r="16" class="steel-fill-soft"/>
+          <text x="290" y="64" class="sublabel-svg" text-anchor="middle">DN</text>
+          <line x1="230" y1="76" x2="230" y2="150" class="dim-line"/>
+          <line x1="290" y1="76" x2="245" y2="150" class="dim-line"/>
+
+          <!-- BTS7960 x2 -->
+          <rect x="380" y="60" width="140" height="70" rx="3" class="steel-fill"/>
+          <text x="450" y="88" class="label-svg" text-anchor="middle">BTS7960 #1</text>
+          <text x="450" y="104" class="sublabel-svg" text-anchor="middle">RPWM/LPWM/EN</text>
+
+          <rect x="380" y="270" width="140" height="70" rx="3" class="steel-fill"/>
+          <text x="450" y="298" class="label-svg" text-anchor="middle">BTS7960 #2</text>
+          <text x="450" y="314" class="sublabel-svg" text-anchor="middle">RPWM/LPWM/EN</text>
+
+          <!-- Actuators -->
+          <rect x="600" y="60" width="140" height="70" rx="3" class="actuator-body"/>
+          <text x="670" y="90" class="label-svg" text-anchor="middle">Actuator 1</text>
+          <text x="670" y="106" class="sublabel-svg" text-anchor="middle">1500N · 450mm</text>
+
+          <rect x="600" y="270" width="140" height="70" rx="3" class="actuator-body"/>
+          <text x="670" y="300" class="label-svg" text-anchor="middle">Actuator 2</text>
+          <text x="670" y="316" class="sublabel-svg" text-anchor="middle">1500N · 450mm</text>
+
+          <!-- wires: power rail (amber) -->
+          <path d="M120 185 H160 V95 H380" class="dim-line" stroke="var(--amber)" stroke-width="2" fill="none"/>
+          <path d="M120 185 H160 V305 H380" class="dim-line" stroke="var(--amber)" stroke-width="2" fill="none"/>
+          <!-- ground rail -->
+          <path d="M120 210 H150 V115 H380" class="dim-line" stroke="var(--steel)" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+          <path d="M120 210 H150 V325 H380" class="dim-line" stroke="var(--steel)" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/>
+
+          <!-- buck to arduino -->
+          <path d="M120 75 H230 V150" class="dim-line" stroke="var(--cyan)" stroke-width="2" fill="none"/>
+
+          <!-- arduino signal to drivers -->
+          <path d="M290 170 H360 V95 H380" class="dim-line" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+          <path d="M290 230 H360 V305 H380" class="dim-line" stroke="var(--ink)" stroke-width="1.6" fill="none"/>
+
+          <!-- drivers to actuators -->
+          <line x1="520" y1="95" x2="600" y2="95" class="dim-line" stroke="var(--cyan)" stroke-width="2"/>
+          <line x1="520" y1="305" x2="600" y2="305" class="dim-line" stroke="var(--cyan)" stroke-width="2"/>
+
+          <text x="380" y="405" class="sublabel-svg">— amber: 12V power &nbsp; ┄ grey: ground &nbsp; — dark: signal (D5/D6/D7, D9/D10/D8) &nbsp; — teal: motor leads</text>
+        </svg>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--amber)"></span>12V power rail</span>
+      <span><span class="swatch" style="background:var(--steel)"></span>ground rail</span>
+      <span><span class="swatch" style="background:var(--ink)"></span>Nano signal pins</span>
+      <span><span class="swatch" style="background:var(--cyan)"></span>motor leads / logic supply</span>
+    </div>
+  </section>
+
+  <!-- SHEET 5 -->
+  <section class="sheet" id="sheet5">
+    <div class="sheet-head">
+      <div>
+        <div class="num">SHEET 05 / 05 — FIRMWARE</div>
+        <h2>Control Logic — Safety Interlocks</h2>
+      </div>
+    </div>
+    <div class="sheet-body">
+      <div class="specs">
+        <table>
+          <caption>Safety features in desk_control.ino</caption>
+          <tr><th>Guard</th><th>Behavior</th></tr>
+          <tr><td>Button debounce</td><td>30 ms stable-state filter, no phantom triggers</td></tr>
+          <tr><td>Direction interlock</td><td>UP+DOWN together = stop, never both drivers active</td></tr>
+          <tr><td>Direction dead-time</td><td>300 ms pause before reversing, protects gearbox</td></tr>
+          <tr><td>Max run timeout</td><td>70 s hard cap (~64 s is full 450 mm stroke)</td></tr>
+          <tr><td>Fault latch</td><td>on timeout/stall, both buttons must release to re-arm</td></tr>
+          <tr><td>EN fail-safe</td><td>R_EN/L_EN driven low at boot, idle, and fault</td></tr>
+          <tr><td>Stall detect (optional)</td><td>BTS7960 IS pins, off by default — needs current-sense wiring</td></tr>
+        </table>
+        <p class="note">
+          Actuators run <b>in parallel</b> with no encoders: both drivers get
+          identical commands at the same instant. Sync relies on the actuators'
+          own built-in limit switches re-aligning them at full retract/extend —
+          acceptable given the identical-pair sourcing plan, but expect a few mm
+          of drift mid-travel.
+        </p>
+      </div>
+      <div class="diagram" style="align-items:flex-start;">
+        <div class="code-block">// Excerpt — full sketch in arduino/desk_control.ino
+
+if (up && !down)        requested = GOING_UP;
+else if (down && !up)   requested = GOING_DOWN;
+else                     requested = STOPPED;
+
+if (requested != lastMotion && lastMotion != STOPPED)
+  directionBlockedUntil = millis() + 300;   // dead-time
+
+if (millis() - motionStartedAt > MAX_RUN_MS) {
+  faulted = true;   // latched until both buttons release
+}</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  standing-desk/ — mechanical-specs.md · wiring.md · arduino/desk_control.ino · build-sheets.html
+</footer>
